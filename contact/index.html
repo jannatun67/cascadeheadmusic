@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Cascade Head Music | Get in Touch</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Contact Cascade Head Music for inquiries about music lessons, programs, or events. Reach out to our team for personalized assistance with your musical journey.">
+    <meta name="keywords" content="contact Cascade Head Music, music lesson inquiries, program information, music school contact, schedule visit, music education questions">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/contact/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js and Particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Particle canvas */
+        #particles-js-contact {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Form styles */
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Map container */
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Contact method cards */
+        .contact-method {
+            transition: all 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 hover:text-primary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 hover:text-primary transition">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 hover:text-primary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-primary hover:text-secondary transition">Contact</a>
+                
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 text-lg">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-primary text-lg">Contact</a>
+              
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Particles -->
+    <section class="relative h-96 flex items-center justify-center overflow-hidden pt-16">
+        <div id="particles-js-contact"></div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Get in <span class="gradient-text">Touch</span></h1>
+            <p class="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
+                We're here to answer your questions and help you begin your musical journey.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Methods Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Contact <span class="gradient-text">Options</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose the most convenient way to reach out to us</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Phone -->
+                <div class="contact-method bg-light rounded-2xl p-8 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fas fa-phone-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Call Us</h3>
+                    <p class="text-gray-600 mb-6">Speak directly with our friendly staff during business hours</p>
+                    <a href="tel:+15068575111" class="text-primary text-xl font-medium">+1 (506) 857-5111</a>
+                    <p class="text-sm text-gray-500 mt-2">Mon-Fri: 9am-7pm, Sat: 10am-4pm</p>
+                </div>
+                
+                <!-- Email -->
+                <div class="contact-method bg-light rounded-2xl p-8 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center text-secondary mx-auto mb-6">
+                        <i class="fas fa-envelope text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Email Us</h3>
+                    <p class="text-gray-600 mb-6">Send us your questions and we'll respond within 24 hours</p>
+                    <a href="mailto:info@cascadeheadmusic.com" class="text-primary text-xl font-medium">info@cascadeheadmusic.com</a>
+                    <p class="text-sm text-gray-500 mt-2">We respond to all inquiries within 24 hours</p>
+                </div>
+                
+                <!-- Visit -->
+                <div class="contact-method bg-light rounded-2xl p-8 text-center card-hover">
+                    <div class="w-20 h-20 rounded-full bg-pink-100 flex items-center justify-center text-accent mx-auto mb-6">
+                        <i class="fas fa-map-marker-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Visit Us</h3>
+                    <p class="text-gray-600 mb-6">Stop by our facility for a tour and consultation</p>
+                    <p class="text-gray-700">135 Macbeath Ave<br>Moncton, NB E1C 6Z8<br>Canada</p>
+                    <p class="text-sm text-gray-500 mt-2">Please call ahead to schedule a visit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-2xl p-8 card-hover">
+                    <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">Send Us a <span class="gradient-text">Message</span></h2>
+                    <p class="text-gray-600 mb-8">Fill out the form below and we'll get back to you as soon as possible.</p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" id="first-name" name="first-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" id="last-name" name="last-name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                            <select id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">Select a subject</option>
+                                <option value="lesson-inquiry">Lesson Inquiry</option>
+                                <option value="program-info">Program Information</option>
+                                <option value="event-info">Event Information</option>
+                                <option value="exam-info">Examination Information</option>
+                                <option value="general">General Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg form-input focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="consent" name="consent" required class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="consent" class="ml-2 block text-sm text-gray-700">
+                                I agree to the <a href="/privacy/" class="text-primary hover:underline">privacy policy</a> and terms of service
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-4 px-6 rounded-lg font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map & Info -->
+                <div>
+                    <div class="bg-white rounded-2xl p-8 card-hover mb-8">
+                        <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">Our <span class="gradient-text">Location</span></h2>
+                        
+                        <!-- Google Maps Iframe -->
+                        <div class="map-container mb-6">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11025.88303375925!2d-64.806733!3d46.088583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4ca0b90a6b8b85c5%3A0x6f6a6b0b9b0b0b0b!2s135%20Macbeath%20Ave%2C%20Moncton%2C%20NB%20E1C%206Z8%2C%20Canada!5e0!3m2!1sen!2sus!4v1629999999999!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-primary mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-800">Address</h3>
+                                    <p class="text-gray-600">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-secondary mr-4 flex-shrink-0">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-800">Hours</h3>
+                                    <p class="text-gray-600">Monday-Friday: 9:00 AM - 7:00 PM</p>
+                                    <p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+                                    <p class="text-gray-600">Sunday: Closed</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-accent mr-4 flex-shrink-0">
+                                    <i class="fas fa-directions"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-gray-800">Directions</h3>
+                                    <p class="text-gray-600">Located in downtown Moncton, just two blocks from City Hall. Free parking available behind the building.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Emergency Contact -->
+                    <div class="bg-primary text-white rounded-2xl p-6 card-hover">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-xl mr-4 flex-shrink-0">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-2">Urgent Schedule Changes</h3>
+                                <p class="opacity-90 mb-3">For last-minute lesson cancellations or schedule changes, please text your instructor directly or call our front desk.</p>
+                                <a href="tel:+15068575111" class="font-medium inline-flex items-center">
+                                    <i class="fas fa-phone-alt mr-2"></i>
+                                    Call Now: +1 (506) 857-5111
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Frequently <span class="gradient-text">Asked Questions</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Quick answers to common questions about our programs and services</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- FAQ 1 -->
+                <div class="bg-light rounded-2xl p-6">
+                    <h3 class="font-heading font-bold text-lg mb-3">How do I schedule a trial lesson?</h3>
+                    <p class="text-gray-600">You can schedule a trial lesson by filling out our contact form, calling us at (506) 857-5111, or emailing info@cascadeheadmusic.com. We'll match you with an instructor based on your musical interests and goals.</p>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="bg-light rounded-2xl p-6">
+                    <h3 class="font-heading font-bold text-lg mb-3">What's the best age to start music lessons?</h3>
+                    <p class="text-gray-600">We offer programs for all ages! Our early childhood music classes start at age 3, while instrumental lessons typically begin around age 6-7. It's never too late to start—we have many adult beginners too!</p>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="bg-light rounded-2xl p-6">
+                    <h3 class="font-heading font-bold text-lg mb-3">Do I need to own an instrument to start lessons?</h3>
+                    <p class="text-gray-600">For most instruments, yes—you'll need access to an instrument for practice. However, we do have some instruments available for rent, and we can provide guidance on finding affordable options to get started.</p>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="bg-light rounded-2xl p-6">
+                    <h3 class="font-heading font-bold text-lg mb-3">How often are lessons scheduled?</h3>
+                    <p class="text-gray-600">Most students take weekly lessons, with options for 30, 45, or 60-minute sessions. We also offer flexible scheduling for adults with busy schedules, including bi-weekly lessons or lesson packages.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="/learning/" class="inline-block bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full text-lg font-medium transition">View All Learning</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Ready to Start Your <span class="text-accent">Musical Journey</span>?</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-10">Contact us today to schedule your first lesson or tour our facilities.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="tel:+15068575111" class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-medium transition shadow-lg hover:shadow-xl">
+                    <i class="fas fa-phone-alt mr-2"></i>Call Now
+                </a>
+                <a href="javascript:void(0)" class="bg-transparent hover:bg-white hover:text-primary border border-white text-white px-8 py-4 rounded-full text-lg font-medium transition shadow-lg hover:shadow-xl" onclick="document.getElementById('contact-form').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-envelope mr-2"></i>Send Message
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                     
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog </a></li>
+                          <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookies Popup -->
+    <div id="cookies-popup" class="fixed bottom-4 right-4 left-4 md:left-auto bg-dark text-white p-6 rounded-xl shadow-xl z-50 max-w-md hidden">
+        <div class="flex items-start">
+            <div class="mr-4 text-primary text-2xl">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div>
+                <h3 class="font-heading font-bold mb-2">We use cookies</h3>
+                <p class="text-gray-400 text-sm mb-4">We use cookies to ensure you get the best experience on our website. By clicking "Accept", you consent to our use of cookies.</p>
+                <div class="flex space-x-3">
+                    <button id="accept-cookies" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm transition">Accept</button>
+                    <a href="/cookies/" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-full text-sm transition">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Particles.js initialization for contact page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js-contact', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: "#3B82F6" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.3, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#3B82F6",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1.5,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "grab" },
+                            onclick: { enable: true, mode: "push" },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Cookies popup
+            const cookiesPopup = document.getElementById('cookies-popup');
+            const acceptCookies = document.getElementById('accept-cookies');
+            
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    cookiesPopup.style.display = 'block';
+                }, 2000);
+            }
+            
+            acceptCookies.addEventListener('click', () => {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookiesPopup.style.display = 'none';
+            });
+            
+            // Contact form handling
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic form validation
+                const firstName = document.getElementById('first-name').value;
+                const lastName = document.getElementById('last-name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                const consent = document.getElementById('consent').checked;
+                
+                if (!firstName || !lastName || !email || !subject || !message || !consent) {
+                    alert('Please fill out all required fields.');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+                
+                // In a real implementation, you would send the form data to a server here
+                // For this example, we'll just show a success message
+                
+                alert('Thank you for your message! We will get back to you within 24 hours.');
+                contactForm.reset();
+            });
+        });
+        
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.card-hover, .contact-method');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // Checking whether fully visible
+                if(position.top >= 0 && position.bottom <= window.innerHeight) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

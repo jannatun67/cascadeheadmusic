@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | Cascade Head Music</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Cascade Head Music's Terms of Service govern your use of our website, services, and educational programs. Please read these terms carefully before using our services.">
+    <meta name="keywords" content="terms of service, terms and conditions, user agreement, legal terms, music school terms, service agreement">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/terms/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+            z-index: 140;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Terms navigation */
+        .terms-nav {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .terms-nav a {
+            display: block;
+            padding: 0.5rem 1rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .terms-nav a:hover, .terms-nav a.active {
+            border-left-color: #3B82F6;
+            background-color: #F1F5F9;
+            color: #3B82F6;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3B82F6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #2563EB;
+            transform: translateY(-3px);
+        }
+        
+        /* Legal notice box */
+        .legal-notice {
+            border-left: 4px solid #3B82F6;
+            background-color: #F1F5F9;
+        }
+        
+        /* Definition lists */
+        .definition-list dt {
+            font-weight: 600;
+            color: #1F2937;
+            margin-top: 1rem;
+        }
+        
+        .definition-list dd {
+            margin-left: 1rem;
+            margin-bottom: 0.5rem;
+            color: #4B5563;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 hover:text-primary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 hover:text-primary transition">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 hover:text-primary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 hover:text-primary transition">Contact</a>
+             
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 text-lg">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 text-lg">Contact</a>
+              
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Terms of <span class="gradient-text">Service</span></h1>
+                <p class="text-xl text-gray-600">Last updated: September 15, 2025</p>
+                
+                <div class="legal-notice p-6 rounded-lg my-8">
+                    <p class="font-medium text-gray-800">Please read these Terms of Service carefully before using our website or services. By accessing or using our services, you agree to be bound by these Terms.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Content Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Terms Navigation -->
+                <div class="lg:w-1/4">
+                    <div class="terms-nav bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="font-heading font-bold text-lg mb-4">Terms Sections</h3>
+                        <a href="#acceptance" class="mb-2 active">Acceptance of Terms</a>
+                        <a href="#services" class="mb-2">Services Description</a>
+                        <a href="#registration" class="mb-2">Registration & Accounts</a>
+                        <a href="#payments" class="mb-2">Payments & Refunds</a>
+                        <a href="#cancellations" class="mb-2">Cancellations</a>
+                        <a href="#conduct" class="mb-2">User Conduct</a>
+                        <a href="#intellectual-property" class="mb-2">Intellectual Property</a>
+                        <a href="#liability" class="mb-2">Limitation of Liability</a>
+                        <a href="#termination" class="mb-2">Termination</a>
+                        <a href="#governing-law" class="mb-2">Governing Law</a>
+                        <a href="#changes" class="mb-2">Changes to Terms</a>
+                        <a href="#contact" class="mb-2">Contact Information</a>
+                    </div>
+                </div>
+                
+                <!-- Terms Content -->
+                <div class="lg:w-3/4">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <!-- Acceptance of Terms -->
+                        <div id="acceptance" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">1. Acceptance of Terms</h2>
+                            <p class="text-gray-700 mb-4">By accessing or using the Cascade Head Music website ("Site") and our educational services ("Services"), you agree to be bound by these Terms of Service ("Terms"), our <a href="/privacy/" class="text-primary hover:underline">Privacy Policy</a>, and our <a href="/cookies/" class="text-primary hover:underline">Cookies Policy</a>.</p>
+                            
+                            <p class="text-gray-700 mb-4">If you do not agree to these Terms, you may not access or use our Services. These Terms apply to all visitors, users, students, parents/guardians, and others who access or use the Services.</p>
+                            
+                            <p class="text-gray-700">By agreeing to these Terms, you represent that you are at least the age of majority in your state or province of residence, or that you are the age of majority in your state or province of residence and you have given us your consent to allow any of your minor dependents to use this site.</p>
+                        </div>
+                        
+                        <!-- Services Description -->
+                        <div id="services" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">2. Services Description</h2>
+                            <p class="text-gray-700 mb-4">Cascade Head Music provides music education services including but not limited to:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Private and group music lessons</li>
+                                <li>Music theory and ear training instruction</li>
+                                <li>Examination preparation and certification</li>
+                                <li>Workshops, masterclasses, and recitals</li>
+                                <li>Digital learning resources and materials</li>
+                                <li>Performance opportunities</li>
+                            </ul>
+                            
+                            <p class="text-gray-700 mb-4">We reserve the right to modify, suspend, or discontinue any aspect of our Services at any time, including the availability of any feature, database, or content.</p>
+                            
+                            <p class="text-gray-700">All descriptions of Services and pricing are subject to change at any time without notice. We reserve the right to discontinue any Service at any time. Any offer for any Service made on this site is void where prohibited.</p>
+                        </div>
+                        
+                        <!-- Registration & Accounts -->
+                        <div id="registration" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">3. Registration & Accounts</h2>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Account Creation</h3>
+                            <p class="text-gray-700 mb-4">To access certain features of our Services, you may be required to create an account. You agree to provide accurate, current, and complete information during the registration process and to update such information to keep it accurate, current, and complete.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Account Security</h3>
+                            <p class="text-gray-700 mb-4">You are responsible for safeguarding your account credentials and for any activities or actions under your account. You agree to notify us immediately of any unauthorized use of your account.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Parental Accounts</h3>
+                            <p class="text-gray-700 mb-4">For students under 18 years of age, a parent or legal guardian must create and maintain the account. Parents/guardians are responsible for all activities conducted through their child's account.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Account Termination</h3>
+                            <p class="text-gray-700">We reserve the right to suspend or terminate your account if any information provided during the registration process or thereafter proves to be inaccurate, false, or misleading.</p>
+                        </div>
+                        
+                        <!-- Payments & Refunds -->
+                        <div id="payments" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">4. Payments & Refunds</h2>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Fees and Payment</h3>
+                            <p class="text-gray-700 mb-4">You agree to pay all fees and charges associated with your account on a timely basis. All fees are non-refundable except as expressly stated in these Terms or required by law.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Payment Methods</h3>
+                            <p class="text-gray-700 mb-4">We accept various payment methods including credit cards, debit cards, and electronic bank transfers. By providing a payment method, you represent that you are authorized to use the payment method.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Billing Cycle</h3>
+                            <p class="text-gray-700 mb-4">Services are billed in advance on a monthly, quarterly, or annual basis, as specified in your enrollment agreement. Fees are automatically charged to your designated payment method unless you cancel according to our cancellation policy.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Refund Policy</h3>
+                            <p class="text-gray-700 mb-4">We offer refunds under the following circumstances:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Cancellation within 48 hours of initial registration (full refund)</li>
+                                <li>Teacher unavailability without suitable replacement (pro-rated refund)</li>
+                                <li>Documented medical issues preventing participation (pro-rated refund with documentation)</li>
+                            </ul>
+                            <p class="text-gray-700">All refund requests must be submitted in writing to accounts@cascadeheadmusic.com within 30 days of the charge date.</p>
+                        </div>
+                        
+                        <!-- Cancellations -->
+                        <div id="cancellations" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">5. Cancellations & Rescheduling</h2>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Lesson Cancellations</h3>
+                            <p class="text-gray-700 mb-4">Students must provide at least 24 hours notice for lesson cancellations to be eligible for a makeup lesson. Lessons canceled with less than 24 hours notice will be charged in full.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Makeup Lessons</h3>
+                            <p class="text-gray-700 mb-4">Makeup lessons must be scheduled within 30 days of the canceled lesson. Unused makeup lessons expire after 30 days.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Program Withdrawal</h3>
+                            <p class="text-gray-700 mb-4">To withdraw from any program, written notice must be provided at least 14 days before the next billing cycle. Withdrawals take effect at the end of the current billing period.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Teacher Cancellations</h3>
+                            <p class="text-gray-700">If a teacher needs to cancel a lesson, we will provide a substitute teacher or reschedule the lesson at no additional cost to the student.</p>
+                        </div>
+                        
+                        <!-- User Conduct -->
+                        <div id="conduct" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">6. User Conduct</h2>
+                            <p class="text-gray-700 mb-4">As a condition of using our Services, you agree not to:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Violate any applicable laws or regulations</li>
+                                <li>Infringe upon the rights of others</li>
+                                <li>Engage in harassing, threatening, or abusive behavior toward staff or other students</li>
+                                <li>Upload or transmit viruses or any other malicious code</li>
+                                <li>Attempt to gain unauthorized access to our systems or networks</li>
+                                <li>Interfere with or disrupt the Services or servers</li>
+                                <li>Use the Services for any illegal or unauthorized purpose</li>
+                                <li>Share account credentials with others</li>
+                                <li>Record lessons without explicit permission</li>
+                            </ul>
+                            
+                            <p class="text-gray-700">We reserve the right to terminate your access to the Services for violating any of these conduct provisions.</p>
+                        </div>
+                        
+                        <!-- Intellectual Property -->
+                        <div id="intellectual-property" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">7. Intellectual Property</h2>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Our Content</h3>
+                            <p class="text-gray-700 mb-4">All content provided through our Services, including but not limited to lesson materials, curricula, videos, audio recordings, worksheets, and other educational resources, is the property of Cascade Head Music or our licensors and is protected by copyright and other intellectual property laws.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">License Grant</h3>
+                            <p class="text-gray-700 mb-4">We grant you a limited, non-exclusive, non-transferable license to access and use our educational materials for your personal, non-commercial educational purposes only.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Restrictions</h3>
+                            <p class="text-gray-700 mb-4">You may not copy, reproduce, distribute, transmit, broadcast, display, sell, license, or otherwise exploit any content for any other purposes without our prior written consent.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">User Content</h3>
+                            <p class="text-gray-700">By submitting or posting any content on our platforms, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and display such content for educational and promotional purposes.</p>
+                        </div>
+                        
+                        <!-- Limitation of Liability -->
+                        <div id="liability" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">8. Limitation of Liability</h2>
+                            
+                            <p class="text-gray-700 mb-4">To the fullest extent permitted by applicable law, Cascade Head Music shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, use, goodwill, or other intangible losses, resulting from:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Your access to or use of or inability to access or use the Services</li>
+                                <li>Any conduct or content of any third party on the Services</li>
+                                <li>Any unauthorized access to or use of our servers and/or any personal information stored therein</li>
+                                <li>Any interruption or cessation of transmission to or from our Services</li>
+                                <li>Any bugs, viruses, Trojan horses, or the like that may be transmitted to or through our Services</li>
+                            </ul>
+                            
+                            <p class="text-gray-700">In no event shall our total liability to you for all damages exceed the amount you have paid to Cascade Head Music in the last six (6) months, or if greater, one hundred Canadian dollars (CAD $100).</p>
+                        </div>
+                        
+                        <!-- Termination -->
+                        <div id="termination" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">9. Termination</h2>
+                            
+                            <p class="text-gray-700 mb-4">We may terminate or suspend your account and access to our Services immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach these Terms.</p>
+                            
+                            <p class="text-gray-700 mb-4">Upon termination, your right to use the Services will immediately cease. If you wish to terminate your account, you may simply discontinue using the Services or notify us at accounts@cascadeheadmusic.com.</p>
+                            
+                            <p class="text-gray-700">All provisions of these Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.</p>
+                        </div>
+                        
+                        <!-- Governing Law -->
+                        <div id="governing-law" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">10. Governing Law</h2>
+                            
+                            <p class="text-gray-700 mb-4">These Terms shall be governed and construed in accordance with the laws of the Province of New Brunswick and the federal laws of Canada applicable therein, without regard to its conflict of law provisions.</p>
+                            
+                            <p class="text-gray-700">Any legal suit, action, or proceeding arising out of or related to these Terms or the Services shall be instituted exclusively in the courts of the Province of New Brunswick. You consent to the personal jurisdiction of these courts and waive any objections to the exercise of jurisdiction over you by such courts.</p>
+                        </div>
+                        
+                        <!-- Changes to Terms -->
+                        <div id="changes" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">11. Changes to Terms</h2>
+                            
+                            <p class="text-gray-700 mb-4">We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days' notice prior to any new terms taking effect.</p>
+                            
+                            <p class="text-gray-700">What constitutes a material change will be determined at our sole discretion. By continuing to access or use our Services after any revisions become effective, you agree to be bound by the revised terms.</p>
+                        </div>
+                        
+                        <!-- Contact Information -->
+                        <div id="contact" class="scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">12. Contact Information</h2>
+                            
+                            <p class="text-gray-700 mb-4">Questions about these Terms of Service should be sent to us at:</p>
+                            
+                            <div class="bg-gray-50 rounded-lg p-6 mt-6">
+                                <p class="text-gray-700 mb-2"><strong>By email:</strong> <a href="mailto:legal@cascadeheadmusic.com" class="text-primary hover:underline">legal@cascadeheadmusic.com</a></p>
+                                <p class="text-gray-700 mb-2"><strong>By mail:</strong> Cascade Head Music, 135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</p>
+                                <p class="text-gray-700 mb-2"><strong>By phone:</strong> +1 (506) 857-5111 (ask for Legal Department)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                        
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog </a></li>
+                       <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2023 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Terms navigation highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const termsSections = document.querySelectorAll('[id]');
+            const termsLinks = document.querySelectorAll('.terms-nav a');
+            
+            // Highlight active section in terms nav
+            function highlightActiveSection() {
+                let currentSection = '';
+                
+                termsSections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                termsLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for terms nav links
+            termsLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Back to top button functionality
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                // Highlight active section in terms nav
+                highlightActiveSection();
+                
+                // Show/hide back to top button
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

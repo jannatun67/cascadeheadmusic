@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Cascade Head Music | Our Story & Mission</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Learn about Cascade Head Music's history, mission, and values. Discover our commitment to excellence in music education and our globally recognized certification programs.">
+    <meta name="keywords" content="Cascade Head Music, about us, music education history, music school mission, music teachers, music certification, Royal Conservatory, music excellence">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/about/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js and Particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Particle canvas */
+        #particles-js-about {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: #E5E7EB;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3B82F6;
+            z-index: 10;
+        }
+        
+        /* Stats counter */
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Team member hover effect */
+        .team-member {
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-8px);
+        }
+        
+        /* Mission section background */
+        .mission-bg {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(139, 92, 246, 0.9) 100%), center/cover;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 hover:text-primary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-primary hover:text-secondary transition">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 hover:text-primary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 hover:text-primary transition">Contact</a>
+               
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-primary text-lg">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 text-lg">Contact</a>
+              
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Particles -->
+    <section class="relative h-96 flex items-center justify-center overflow-hidden pt-16">
+        <div id="particles-js-about"></div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Our <span class="gradient-text">Story & Mission</span></h1>
+            <p class="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
+                For over two decades, Cascade Head Music has been transforming musical journeys through excellence in education.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mission Statement Section -->
+    <section class="py-20 mission-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="w-20 h-20 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-8">
+                    <i class="fas fa-bullseye text-3xl"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Our Mission</h2>
+                <p class="text-xl md:text-2xl italic mb-10">"To provide exceptional music education that nurtures artistic expression, technical mastery, and lifelong appreciation for the transformative power of music."</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6">
+                        <div class="w-14 h-14 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-2xl mb-4 mx-auto">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg mb-2">Excellence</h3>
+                        <p class="text-sm opacity-90">Maintaining the highest standards of musical pedagogy and performance</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6">
+                        <div class="w-14 h-14 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-2xl mb-4 mx-auto">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg mb-2">Passion</h3>
+                        <p class="text-sm opacity-90">Instilling a lifelong love and appreciation for music in every student</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6">
+                        <div class="w-14 h-14 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-2xl mb-4 mx-auto">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg mb-2">Community</h3>
+                        <p class="text-sm opacity-90">Building connections through shared musical experiences and performances</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Our <span class="gradient-text">Journey</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">From humble beginnings to becoming a recognized leader in music education</p>
+            </div>
+            
+            <div class="timeline max-w-4xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:text-right md:pr-12 md:mt-12">
+                        <h3 class="font-heading font-bold text-2xl mb-2">2002</h3>
+                        <h4 class="text-lg text-primary font-medium mb-4">Foundation</h4>
+                        <p class="text-gray-600">Cascade Head Music was founded by Eleanor and Robert Carlson with a vision to create a community music school focused on excellence.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="md:col-start-2 md:pl-12">
+                        <div class="bg-light rounded-2xl p-6 card-hover h-full">
+                            <img src="/image/timeline/founders.jpg" alt="Founders Eleanor and Robert Carlson" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <p class="text-gray-600 italic">"We believed every student deserved access to world-class music education, regardless of their background or aspirations."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:pr-12">
+                        <div class="bg-light rounded-2xl p-6 card-hover h-full">
+                            <img src="/image/timeline/early-years.jpg" alt="Early years at Cascade Head Music" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <p class="text-gray-600 italic">Our first location on Macbeath Avenue quickly became a hub for musical learning in the community.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="md:col-start-2 md:text-left md:pl-12 md:mt-12">
+                        <h3 class="font-heading font-bold text-2xl mb-2">2005</h3>
+                        <h4 class="text-lg text-primary font-medium mb-4">First Expansion</h4>
+                        <p class="text-gray-600">We expanded our facilities to accommodate growing student demand, adding three new teaching studios and a small performance space.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:text-right md:pr-12 md:mt-12">
+                        <h3 class="font-heading font-bold text-2xl mb-2">2010</h3>
+                        <h4 class="text-lg text-primary font-medium mb-4">Royal Conservatory Partnership</h4>
+                        <p class="text-gray-600">Became an official examination center for The Royal Conservatory of Music, bringing internationally recognized certifications to our students.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="md:col-start-2 md:pl-12">
+                        <div class="bg-light rounded-2xl p-6 card-hover h-full">
+                            <img src="/image/timeline/conservatory-partnership.webp" alt="Royal Conservatory Partnership" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <p class="text-gray-600 italic">This partnership allowed us to offer structured curriculum and recognized achievement milestones.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:pr-12">
+                        <div class="bg-light rounded-2xl p-6 card-hover h-full">
+                            <img src="/image/timeline/digital-expansion.jpg" alt="Digital learning expansion" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <p class="text-gray-600 italic">Our digital platform launched, allowing us to reach students beyond our local community.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="md:col-start-2 md:text-left md:pl-12 md:mt-12">
+                        <h3 class="font-heading font-bold text-2xl mb-2">2018</h3>
+                        <h4 class="text-lg text-primary font-medium mb-4">Digital Learning Initiative</h4>
+                        <p class="text-gray-600">Launched our comprehensive online learning platform, making quality music education accessible to students worldwide.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="md:text-right md:pr-12 md:mt-12">
+                        <h3 class="font-heading font-bold text-2xl mb-2">2023</h3>
+                        <h4 class="text-lg text-primary font-medium mb-4">Present Day</h4>
+                        <p class="text-gray-600">Now serving over 1,200 students annually with a faculty of 28 professional musicians and educators.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="md:col-start-2 md:pl-12">
+                        <div class="bg-light rounded-2xl p-6 card-hover h-full">
+                            <img src="/image/timeline/today.jpg" alt="Cascade Head Music today" class="w-full h-48 object-cover rounded-xl mb-4">
+                            <p class="text-gray-600 italic">Our state-of-the-art facility includes 15 teaching studios, a recital hall, and technology-enhanced learning spaces.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="bg-white rounded-2xl p-8 card-hover">
+                    <div class="stat-number" data-count="21">0</div>
+                    <p class="text-gray-600 mt-2">Years of Excellence</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 card-hover">
+                    <div class="stat-number" data-count="28">0</div>
+                    <p class="text-gray-600 mt-2">Expert Teachers</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 card-hover">
+                    <div class="stat-number" data-count="1200">0</div>
+                    <p class="text-gray-600 mt-2">Students Each Year</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 card-hover">
+                    <div class="stat-number" data-count="98">0</div>
+                    <p class="text-gray-600 mt-2">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Our <span class="gradient-text">Leadership Team</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Dedicated professionals guiding our vision for music education</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="team-member bg-light rounded-2xl overflow-hidden text-center card-hover">
+                    <div class="h-72 relative">
+                        <img src="/image/testimonials/eleanorCarlson.jpg" alt="Eleanor Carlson - Founder & Director" class="w-full h-72 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                            <h3 class="text-xl font-heading font-bold text-white">Eleanor Carlson</h3>
+                            <p class="text-primary">Founder & Director</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">With over 30 years in music education, Eleanor's vision continues to guide our institution's growth and commitment to excellence.</p>
+                        
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-member bg-light rounded-2xl overflow-hidden text-center card-hover">
+                    <div class="h-72 relative">
+                        <img src="/image/testimonials/michaelZhang.png" alt="Michael Zhang - Academic Dean" class="w-full h-72 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                            <h3 class="text-xl font-heading font-bold text-white">Michael Zhang</h3>
+                            <p class="text-primary">Academic Dean</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Michael oversees curriculum development and teacher training, ensuring our programs maintain the highest educational standards.</p>
+                       
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-member bg-light rounded-2xl overflow-hidden text-center card-hover">
+                    <div class="h-72 relative">
+                        <img src="/image/testimonials/sarahJohnson.webp" alt="Sarah Johnson - Director of Student Affairs" class="w-full h-72 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                            <h3 class="text-xl font-heading font-bold text-white">Sarah Johnson</h3>
+                            <p class="text-primary">Director of Student Affairs</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Sarah ensures every student's journey is supported, from initial inquiry through program completion and beyond.</p>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="/teachers/" class="inline-block bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full text-lg font-medium transition">Meet All Teachers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Our <span class="gradient-text">Facilities</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">State-of-the-art learning environments designed for musical excellence</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white rounded-2xl overflow-hidden card-hover">
+                    <img src="/image/facilities/recital-hall.jpg" alt="Recital Hall" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Performance Hall</h3>
+                        <p class="text-gray-600">Our 150-seat recital hall features exceptional acoustics and a Steinway Model D concert grand piano, providing students with a professional performance experience.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl overflow-hidden card-hover">
+                    <img src="/image/facilities/teaching-studios.webp" alt="Teaching Studios" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Teaching Studios</h3>
+                        <p class="text-gray-600">Fifteen sound-isolated teaching studios, each equipped with premium instruments and technology to support effective learning across all disciplines.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl overflow-hidden card-hover">
+                    <img src="/image/facilities/technology-lab.jpg" alt="Technology Lab" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Technology Lab</h3>
+                        <p class="text-gray-600">Our digital music lab features iMac workstations with industry-standard software for composition, recording, and music production studies.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl overflow-hidden card-hover">
+                    <img src="/image/facilities/music-library.avif" alt="Music Library" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Music Library</h3>
+                        <p class="text-gray-600">An extensive collection of scores, method books, and reference materials supporting our comprehensive curriculum and student research.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Involvement Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Community <span class="gradient-text">Involvement</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Extending our musical mission beyond our walls to serve the wider community</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-light rounded-2xl p-8 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fas fa-hands-helping text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Outreach Programs</h3>
+                    <p class="text-gray-600">We partner with local schools to provide music education opportunities to underserved communities through our outreach initiatives.</p>
+                </div>
+                
+                <div class="bg-light rounded-2xl p-8 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center text-secondary mx-auto mb-6">
+                        <i class="fas fa-calendar-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Community Events</h3>
+                    <p class="text-gray-600">Regular free concerts, workshops, and masterclasses open to the public, featuring both our students and professional artists.</p>
+                </div>
+                
+                <div class="bg-light rounded-2xl p-8 text-center card-hover">
+                    <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-accent mx-auto mb-6">
+                        <i class="fas fa-guitar text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Instrument Lending</h3>
+                    <p class="text-gray-600">Our instrument lending library ensures financial limitations never prevent talented students from pursuing their musical passions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Become Part of Our <span class="text-accent">Story</span></h2>
+            <p class="text-xl max-w-3xl mx-auto mb-10">Join our community of musicians and experience the Cascade Head Music difference</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/contact/" class="bg-white hover:bg-gray-100 text-primary px-8 py-4 rounded-full text-lg font-medium transition shadow-lg hover:shadow-xl">Schedule a Visit</a>
+                <a href="/learning/" class="bg-transparent hover:bg-white hover:text-primary border border-white text-white px-8 py-4 rounded-full text-lg font-medium transition shadow-lg hover:shadow-xl">Explore Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                       
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                        <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookies Popup -->
+    <div id="cookies-popup" class="fixed bottom-4 right-4 left-4 md:left-auto bg-dark text-white p-6 rounded-xl shadow-xl z-50 max-w-md hidden">
+        <div class="flex items-start">
+            <div class="mr-4 text-primary text-2xl">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div>
+                <h3 class="font-heading font-bold mb-2">We use cookies</h3>
+                <p class="text-gray-400 text-sm mb-4">We use cookies to ensure you get the best experience on our website. By clicking "Accept", you consent to our use of cookies.</p>
+                <div class="flex space-x-3">
+                    <button id="accept-cookies" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm transition">Accept</button>
+                    <a href="/cookies/" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-full text-sm transition">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Particles.js initialization for about page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js-about', {
+                    particles: {
+                        number: { value: 60, density: { enable: true, value_area: 800 } },
+                        color: { value: "#EC4899" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.3, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#EC4899",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1.5,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "grab" },
+                            onclick: { enable: true, mode: "push" },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Cookies popup
+            const cookiesPopup = document.getElementById('cookies-popup');
+            const acceptCookies = document.getElementById('accept-cookies');
+            
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    cookiesPopup.style.display = 'block';
+                }, 2000);
+            }
+            
+            acceptCookies.addEventListener('click', () => {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookiesPopup.style.display = 'none';
+            });
+            
+            // Stats counter animation
+            const statElements = document.querySelectorAll('.stat-number');
+            const duration = 2000; // Animation duration in milliseconds
+            const frameDuration = 1000 / 60; // 60fps
+            const totalFrames = Math.round(duration / frameDuration);
+            
+            const easeOutQuad = t => t * (2 - t);
+            
+            const animateCount = (el, start, end) => {
+                let frame = 0;
+                const countTo = end - start;
+                
+                const counter = setInterval(() => {
+                    frame++;
+                    
+                    const progress = easeOutQuad(frame / totalFrames);
+                    const currentCount = Math.round(countTo * progress) + start;
+                    
+                    if (parseInt(el.innerHTML) !== currentCount) {
+                        el.innerHTML = currentCount;
+                    }
+                    
+                    if (frame === totalFrames) {
+                        clearInterval(counter);
+                    }
+                }, frameDuration);
+            };
+            
+            // Start counting when stats are in viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const endValue = parseInt(el.getAttribute('data-count'));
+                        animateCount(el, 0, endValue);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+        
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.card-hover, .team-member');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // Checking whether fully visible
+                if(position.top >= 0 && position.bottom <= window.innerHeight) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

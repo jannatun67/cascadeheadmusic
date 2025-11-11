@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Learning Programs | Cascade Head Music</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore our comprehensive music education programs at Cascade Head Music. From beginner to advanced levels, our certificate programs, digital learning options, and expert instruction provide a structured path to musical excellence with globally recognized credentials.">
+    <meta name="keywords" content="music education, music lessons, certificate program, digital music learning, music teachers, piano lessons, violin instruction, guitar classes, voice training, music theory, music examinations, Royal Conservatory">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/learning/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js and Particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Particle canvas */
+        #particles-js-learning {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Program progress indicator */
+        .program-progress {
+            position: relative;
+        }
+        
+        .program-progress::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 20px;
+            width: 2px;
+            height: calc(100% - 60px);
+            background: #E5E7EB;
+            z-index: 0;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Accordion animation */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-primary hover:text-secondary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 hover:text-primary transition">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 hover:text-primary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 hover:text-primary transition">Contact</a>
+              
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-primary text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 text-lg">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 text-lg">Contact</a>
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Particles -->
+    <section class="relative h-96 flex items-center justify-center overflow-hidden pt-16">
+        <div id="particles-js-learning"></div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Music <span class="gradient-text">Learning Programs</span></h1>
+            <p class="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto">
+                Discover our comprehensive music education pathways designed to nurture talent at every level, from beginner to professional.
+            </p>
+        </div>
+    </section>
+
+    <!-- Programs Overview Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Our <span class="gradient-text">Learning Pathways</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Structured programs designed to guide your musical development with clear milestones and recognized achievements.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Program Card 1 -->
+                <div class="bg-light rounded-2xl p-8 card-hover text-center">
+                    <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-primary mx-auto mb-6">
+                        <i class="fas fa-certificate text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">Certificate Program</h3>
+                    <p class="text-gray-600 mb-6">Structured curriculum with 10 levels of achievement, culminating in globally recognized certifications.</p>
+                    <div class="mt-8">
+                        <span class="inline-block bg-primary text-white text-sm font-medium py-1 px-3 rounded-full">10 Levels</span>
+                        <span class="inline-block bg-secondary text-white text-sm font-medium py-1 px-3 rounded-full ml-2">Exam-Based</span>
+                    </div>
+                </div>
+                
+                <!-- Program Card 2 -->
+                <div class="bg-light rounded-2xl p-8 card-hover text-center">
+                    <div class="w-20 h-20 rounded-full bg-purple-100 flex items-center justify-center text-secondary mx-auto mb-6">
+                        <i class="fas fa-laptop-code text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">Digital Learning</h3>
+                    <p class="text-gray-600 mb-6">Interactive online platform with video lessons, practice tools, and remote teacher connections.</p>
+                    <div class="mt-8">
+                        <span class="inline-block bg-primary text-white text-sm font-medium py-1 px-3 rounded-full">Flexible</span>
+                        <span class="inline-block bg-secondary text-white text-sm font-medium py-1 px-3 rounded-full ml-2">Interactive</span>
+                    </div>
+                </div>
+                
+                <!-- Program Card 3 -->
+                <div class="bg-light rounded-2xl p-8 card-hover text-center">
+                    <div class="w-20 h-20 rounded-full bg-pink-100 flex items-center justify-center text-accent mx-auto mb-6">
+                        <i class="fas fa-music text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">Recreational Studies</h3>
+                    <p class="text-gray-600 mb-6">Flexible, non-examination focused learning for those pursuing music as a personal enrichment activity.</p>
+                    <div class="mt-8">
+                        <span class="inline-block bg-primary text-white text-sm font-medium py-1 px-3 rounded-full">Flexible</span>
+                        <span class="inline-block bg-secondary text-white text-sm font-medium py-1 px-3 rounded-full ml-2">Enjoyment Focused</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Program Detail Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Certificate <span class="gradient-text">Program Structure</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Our comprehensive 10-level program provides a clear pathway from beginner to advanced musical proficiency.</p>
+            </div>
+            
+            <div class="program-progress max-w-4xl mx-auto">
+                <!-- Level 1-4 -->
+                <div class="relative z-10 bg-white rounded-2xl p-6 mb-8 card-hover">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-primary mr-6">
+                            <span class="font-heading font-bold">1-4</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-heading font-bold mb-2">Elementary Levels</h3>
+                            <p class="text-gray-600 mb-4">Building fundamental skills, proper technique, and basic musical literacy. Students establish a strong foundation in their instrument and music theory.</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-medium text-primary mb-1">Technical Requirements</h4>
+                                    <p class="text-sm text-gray-600">Scales, arpeggios, and technical exercises</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-primary mb-1">Repertoire</h4>
+                                    <p class="text-sm text-gray-600">3-4 pieces from different musical periods</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-primary mb-1">Ear Training</h4>
+                                    <p class="text-sm text-gray-600">Basic intervals, rhythms, and melodies</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-primary mb-1">Sight Reading</h4>
+                                    <p class="text-sm text-gray-600">Simple patterns in major keys</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Level 5-8 -->
+                <div class="relative z-10 bg-white rounded-2xl p-6 mb-8 card-hover">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-secondary mr-6">
+                            <span class="font-heading font-bold">5-8</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-heading font-bold mb-2">Intermediate Levels</h3>
+                            <p class="text-gray-600 mb-4">Developing artistic expression, advanced techniques, and deeper theoretical understanding. Students begin developing their personal musical voice.</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-medium text-secondary mb-1">Technical Requirements</h4>
+                                    <p class="text-sm text-gray-600">All major and minor scales, more complex patterns</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-secondary mb-1">Repertoire</h4>
+                                    <p class="text-sm text-gray-600">4-5 pieces including contemporary works</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-secondary mb-1">Ear Training</h4>
+                                    <p class="text-sm text-gray-600">Chord progressions, harmonic dictation</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-secondary mb-1">Sight Reading</h4>
+                                    <p class="text-sm text-gray-600">Intermediate pieces with modulations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Level 9-10 & Diploma -->
+                <div class="relative z-10 bg-white rounded-2xl p-6 card-hover">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-accent mr-6">
+                            <span class="font-heading font-bold">9+</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-heading font-bold mb-2">Advanced & Diploma Levels</h3>
+                            <p class="text-gray-600 mb-4">Mastery of instrument, sophisticated musical interpretation, and professional-level performance skills. Preparation for university music programs and professional performance.</p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-medium text-accent mb-1">Technical Requirements</h4>
+                                    <p class="text-sm text-gray-600">Virtuosic scales, arpeggios, and études</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-accent mb-1">Repertoire</h4>
+                                    <p class="text-sm text-gray-600">Full recital programs and concertos</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-accent mb-1">Ear Training</h4>
+                                    <p class="text-sm text-gray-600">Advanced harmonic and formal analysis</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-accent mb-1">Sight Reading</h4>
+                                    <p class="text-sm text-gray-600">Complex contemporary notation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="javascript:void(0)" class="inline-block bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full text-lg font-medium transition">Download Program Details</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Learning Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Digital <span class="gradient-text">Learning Platform</span></h2>
+                    <p class="text-xl text-gray-600 mb-8">Our comprehensive online learning environment brings quality music education to students everywhere, with interactive tools and personalized feedback.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-primary mr-4 flex-shrink-0">
+                                <i class="fas fa-video text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-1">Interactive Video Lessons</h3>
+                                <p class="text-gray-600">High-quality pre-recorded lessons with multi-camera angles and downloadable materials.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-secondary mr-4 flex-shrink-0">
+                                <i class="fas fa-chalkboard-teacher text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-1">Live Online Instruction</h3>
+                                <p class="text-gray-600">Real-time lessons with expert teachers via our specialized low-latency platform.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-accent mr-4 flex-shrink-0">
+                                <i class="fas fa-tools text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg mb-1">Practice Tools</h3>
+                                <p class="text-gray-600">Tempo adjustment, looping, annotation, and progress tracking for effective practice sessions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <a href="javascript:void(0)" class="bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full text-lg font-medium transition inline-block">Explore Digital Learning</a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 relative">
+                    <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl p-1 shadow-xl">
+                        <div class="bg-white rounded-xl p-6">
+                            <div class="flex items-center mb-6">
+                                <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center mr-4">
+                                    <i class="fas fa-user-circle text-3xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold">Digital Learning Portal</h3>
+                                    <p class="text-gray-600">Access all your learning materials</p>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-gray-100 rounded-lg p-4 text-center">
+                                    <i class="fas fa-book-open text-2xl text-primary mb-2"></i>
+                                    <p class="text-sm font-medium">Lesson Library</p>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg p-4 text-center">
+                                    <i class="fas fa-chart-line text-2xl text-secondary mb-2"></i>
+                                    <p class="text-sm font-medium">Progress Tracking</p>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg p-4 text-center">
+                                    <i class="fas fa-tasks text-2xl text-accent mb-2"></i>
+                                    <p class="text-sm font-medium">Assignments</p>
+                                </div>
+                                <div class="bg-gray-100 rounded-lg p-4 text-center">
+                                    <i class="fas fa-trophy text-2xl text-primary mb-2"></i>
+                                    <p class="text-sm font-medium">Achievements</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-primary text-white rounded-lg p-4 text-center">
+                                <p class="font-medium">Upcoming Lesson: Tomorrow at 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating elements for visual interest -->
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-blue-100 rounded-full opacity-50 animate-pulse-slow"></div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-purple-100 rounded-full opacity-50 animate-pulse-slow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examination Process Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Examination <span class="text-accent">Process</span></h2>
+                <p class="text-xl max-w-3xl mx-auto">Our objective examinations encourage goal-setting and promote well-rounded musical training, providing recognized certification for your achievements.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-6 text-2xl">
+                        1
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Preparation</h3>
+                    <p class="opacity-90">Your teacher prepares you for all examination components: repertoire, technical requirements, ear tests, and sight reading.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-6 text-2xl">
+                        2
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Registration</h3>
+                    <p class="opacity-90">Register for your examination online with guidance from your teacher. Choose between in-person or digital exam formats.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-6 text-2xl">
+                        3
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Examination</h3>
+                    <p class="opacity-90">Perform for a certified examiner who provides a supportive environment and evaluates your performance against international standards.</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-white bg-opacity-20 flex items-center justify-center mx-auto mb-6 text-2xl">
+                        4
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-4">Results</h3>
+                    <p class="opacity-90">Receive detailed feedback and your certificate. Celebrate your achievement and progress to the next level of musical development.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8">
+                <h3 class="text-2xl font-heading font-bold mb-6 text-center">Examination Levels</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Elementary</h4>
+                        <p>Levels 1-4</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Intermediate</h4>
+                        <p>Levels 5-8</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Advanced</h4>
+                        <p>Levels 9-10</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Diploma</h4>
+                        <p>ARCT Performers</p>
+                    </div>
+                </div>
+                <p class="text-center mt-6 italic opacity-90">Progress through our comprehensive examination system to achieve recognized certifications in music performance and theory.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Frequently <span class="gradient-text">Asked Questions</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Find answers to common questions about our music learning programs and examination process.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <!-- FAQ 1 -->
+                <div class="border-b border-gray-200 py-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-heading font-bold text-lg">
+                        <span>What age is appropriate to start music lessons?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="pt-4 text-gray-600">We offer programs for all ages! Our early childhood music programs start as young as age 3, while our instrumental programs typically begin around age 6-7. For adults, we have specialized programs tailored to different experience levels, from complete beginners to those returning to music after many years.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="border-b border-gray-200 py-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-heading font-bold text-lg">
+                        <span>How often are lessons scheduled?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="pt-4 text-gray-600">Most students take weekly lessons, with options for 30, 45, or 60-minute sessions. The appropriate lesson length depends on the student's age, level, and goals. We also offer flexible scheduling options for adults with busy schedules, including bi-weekly lessons or lesson packages that can be used over several months.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="border-b border-gray-200 py-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-heading font-bold text-lg">
+                        <span>Are examinations mandatory?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="pt-4 text-gray-600">Examinations are optional but highly recommended as they provide valuable goals for students and objective assessment of progress. We also offer recreational study options for students who prefer to learn without the examination component. Your teacher can help you decide which path is best for your musical journey.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="border-b border-gray-200 py-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-heading font-bold text-lg">
+                        <span>What instruments do you offer lessons for?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="pt-4 text-gray-600">We offer comprehensive instruction for piano, violin, guitar, voice, brass, woodwinds, and percussion instruments. Our curriculum includes specialized programs for each instrument, all following the same structured progression through the certificate levels. We also offer ensemble opportunities and chamber music coaching for advanced students.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="border-b border-gray-200 py-6">
+                    <button class="faq-question flex justify-between items-center w-full text-left font-heading font-bold text-lg">
+                        <span>How do I choose the right teacher?</span>
+                        <i class="fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="pt-4 text-gray-600">We offer complimentary consultation lessons to help match students with the right teacher. During this session, you'll have the opportunity to discuss your goals, experience the teacher's approach, and determine if it's a good fit. Our faculty members have diverse specializations, from classical to contemporary styles, and we consider factors like personality, learning style, and musical interests when making recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Begin Your <span class="gradient-text">Musical Journey</span> Today</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-10">Take the first step toward musical excellence with our comprehensive programs and world-class instructors.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/contact/" class="bg-primary hover:bg-secondary text-white px-8 py-4 rounded-full text-lg font-medium transition shadow-lg hover:shadow-xl">Schedule a Consultation</a>
+                <a href="/teachers/" class="bg-white hover:bg-gray-100 text-primary border border-primary px-8 py-4 rounded-full text-lg font-medium transition shadow-lg hover:shadow-xl">Meet Our Teachers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                        
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                        <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookies Popup -->
+    <div id="cookies-popup" class="fixed bottom-4 right-4 left-4 md:left-auto bg-dark text-white p-6 rounded-xl shadow-xl z-50 max-w-md hidden">
+        <div class="flex items-start">
+            <div class="mr-4 text-primary text-2xl">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div>
+                <h3 class="font-heading font-bold mb-2">We use cookies</h3>
+                <p class="text-gray-400 text-sm mb-4">We use cookies to ensure you get the best experience on our website. By clicking "Accept", you consent to our use of cookies.</p>
+                <div class="flex space-x-3">
+                    <button id="accept-cookies" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm transition">Accept</button>
+                    <a href="/cookies/" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-full text-sm transition">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Particles.js initialization for learning page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js-learning', {
+                    particles: {
+                        number: { value: 60, density: { enable: true, value_area: 800 } },
+                        color: { value: "#3B82F6" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.3, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#3B82F6",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1.5,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "grab" },
+                            onclick: { enable: true, mode: "push" },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Cookies popup
+            const cookiesPopup = document.getElementById('cookies-popup');
+            const acceptCookies = document.getElementById('accept-cookies');
+            
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    cookiesPopup.style.display = 'block';
+                }, 2000);
+            }
+            
+            acceptCookies.addEventListener('click', () => {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookiesPopup.style.display = 'none';
+            });
+            
+            // FAQ accordion functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const content = question.nextElementSibling;
+                    const icon = question.querySelector('i');
+                    
+                    // Toggle active class on question
+                    question.classList.toggle('active');
+                    
+                    // Toggle icon rotation
+                    icon.classList.toggle('rotate-180');
+                    
+                    // Toggle content visibility
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+        
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.card-hover');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // Checking whether fully visible
+                if(position.top >= 0 && position.bottom <= window.innerHeight) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

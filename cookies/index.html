@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies Policy | Cascade Head Music</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Cascade Head Music's Cookies Policy explains how we use cookies and similar technologies to enhance your experience on our website and services.">
+    <meta name="keywords" content="cookies policy, website cookies, tracking technologies, privacy, data collection, cookie consent">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/cookies/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+            z-index: 140;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Cookies navigation */
+        .cookies-nav {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .cookies-nav a {
+            display: block;
+            padding: 0.5rem 1rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .cookies-nav a:hover, .cookies-nav a.active {
+            border-left-color: #3B82F6;
+            background-color: #F1F5F9;
+            color: #3B82F6;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3B82F6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #2563EB;
+            transform: translateY(-3px);
+        }
+        
+        /* Cookie type indicators */
+        .cookie-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cookie-essential {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+        
+        .cookie-analytical {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3B82F6;
+        }
+        
+        .cookie-functional {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8B5CF6;
+        }
+        
+        .cookie-targeting {
+            background: rgba(236, 72, 153, 0.1);
+            color: #EC4899;
+        }
+        
+        /* Toggle switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: #3B82F6;
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        /* Cookie preference center */
+        .preference-card {
+            transition: all 0.3s ease;
+        }
+        
+        .preference-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 hover:text-primary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 hover:text-primary transition">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 hover:text-primary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 hover:text-primary transition">Contact</a>
+               
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 text-lg">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 text-lg">Contact</a>
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Cookies <span class="gradient-text">Policy</span></h1>
+                <p class="text-xl text-gray-600">Last updated: August 15, 2025</p>
+                <p class="text-gray-600 mt-4">This Cookies Policy explains how Cascade Head Music uses cookies and similar technologies to recognize you when you visit our website. It explains what these technologies are and why we use them, as well as your rights to control our use of them.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cookies Content Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Cookies Navigation -->
+                <div class="lg:w-1/4">
+                    <div class="cookies-nav bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="font-heading font-bold text-lg mb-4">Policy Sections</h3>
+                        <a href="#what-are-cookies" class="mb-2 active">What Are Cookies?</a>
+                        <a href="#how-we-use" class="mb-2">How We Use Cookies</a>
+                        <a href="#types-of-cookies" class="mb-2">Types of Cookies</a>
+                        <a href="#cookie-list" class="mb-2">Cookie List</a>
+                        <a href="#managing-cookies" class="mb-2">Managing Cookies</a>
+                        <a href="#other-tracking" class="mb-2">Other Tracking Technologies</a>
+                        <a href="#updates" class="mb-2">Policy Updates</a>
+                        <a href="#contact" class="mb-2">Contact Us</a>
+                    </div>
+
+                    <!-- Cookie Preferences Widget -->
+                    <div class="bg-white rounded-lg p-6 shadow-sm mt-6">
+                        <h3 class="font-heading font-bold text-lg mb-4">Cookie Preferences</h3>
+                        <p class="text-sm text-gray-600 mb-4">Manage your cookie settings for this website.</p>
+                        <button onclick="openCookiePreferences()" class="w-full bg-primary hover:bg-secondary text-white py-2 px-4 rounded-lg text-sm transition">
+                            Manage Preferences
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cookies Content -->
+                <div class="lg:w-3/4">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <!-- What Are Cookies -->
+                        <div id="what-are-cookies" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">1. What Are Cookies?</h2>
+                            <p class="text-gray-700 mb-4">Cookies are small text files that are placed on your computer or mobile device when you visit websites. Cookies are widely used by website owners to make their websites work, or to work more efficiently, as well as to provide reporting information.</p>
+                            
+                            <p class="text-gray-700 mb-4">Cookies set by the website owner are called "first-party cookies." Cookies set by parties other than the website owner are called "third-party cookies." Third-party cookies enable third-party features or functionality to be provided on or through the website (e.g., advertising, interactive content, and analytics).</p>
+                            
+                            <p class="text-gray-700">Cookies can be "persistent" or "session" cookies. Persistent cookies remain on your personal computer or mobile device when you go offline, while session cookies are deleted as soon as you close your web browser.</p>
+                        </div>
+                        
+                        <!-- How We Use Cookies -->
+                        <div id="how-we-use" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">2. How We Use Cookies</h2>
+                            <p class="text-gray-700 mb-4">We use cookies for several reasons. Some cookies are required for technical reasons in order for our website to operate, and we refer to these as "essential" or "strictly necessary" cookies. Other cookies enable us to track and target the interests of our users to enhance the experience on our website.</p>
+                            
+                            <p class="text-gray-700 mb-4">We use first-party and third-party cookies for the following purposes:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>To enable certain functions of the website</li>
+                                <li>To provide analytics on how our website is used</li>
+                                <li>To store your preferences and account settings</li>
+                                <li>To enable advertisements delivery, including behavioral advertising</li>
+                                <li>To share information with our social media, advertising, and analytics partners</li>
+                            </ul>
+                            
+                            <p class="text-gray-700">The specific types of first and third-party cookies served through our website and the purposes they perform are described in the table below.</p>
+                        </div>
+                        
+                        <!-- Types of Cookies -->
+                        <div id="types-of-cookies" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">3. Types of Cookies We Use</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                <!-- Essential Cookies -->
+                                <div class="preference-card bg-gray-50 rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <span class="cookie-type cookie-essential">Essential</span>
+                                        <label class="toggle-switch ml-auto">
+                                            <input type="checkbox" checked disabled>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-lg mb-2">Essential Cookies</h3>
+                                    <p class="text-gray-600 text-sm">These cookies are necessary for the website to function and cannot be switched off. They are usually only set in response to actions made by you such as setting your privacy preferences, logging in, or filling in forms.</p>
+                                </div>
+                                
+                                <!-- Analytical Cookies -->
+                                <div class="preference-card bg-gray-50 rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <span class="cookie-type cookie-analytical">Analytical</span>
+                                        <label class="toggle-switch ml-auto">
+                                            <input type="checkbox" id="analytical-cookies" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-lg mb-2">Analytical Cookies</h3>
+                                    <p class="text-gray-600 text-sm">These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us know which pages are popular and how visitors move around the site.</p>
+                                </div>
+                                
+                                <!-- Functional Cookies -->
+                                <div class="preference-card bg-gray-50 rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <span class="cookie-type cookie-functional">Functional</span>
+                                        <label class="toggle-switch ml-auto">
+                                            <input type="checkbox" id="functional-cookies" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-lg mb-2">Functional Cookies</h3>
+                                    <p class="text-gray-600 text-sm">These cookies enable the website to provide enhanced functionality and personalization. They may be set by us or by third-party providers whose services we have added to our pages.</p>
+                                </div>
+                                
+                                <!-- Targeting Cookies -->
+                                <div class="preference-card bg-gray-50 rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <span class="cookie-type cookie-targeting">Targeting</span>
+                                        <label class="toggle-switch ml-auto">
+                                            <input type="checkbox" id="targeting-cookies">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-lg mb-2">Targeting Cookies</h3>
+                                    <p class="text-gray-600 text-sm">These cookies may be set through our site by our advertising partners. They may be used to build a profile of your interests and show you relevant advertisements on other sites.</p>
+                                </div>
+                            </div>
+                            
+                            <button onclick="saveCookiePreferences()" class="bg-primary hover:bg-secondary text-white py-2 px-6 rounded-lg transition">
+                                Save Preferences
+                            </button>
+                        </div>
+                        
+                        <!-- Cookie List -->
+                        <div id="cookie-list" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">4. Cookie List</h2>
+                            <p class="text-gray-700 mb-6">The following table lists the specific cookies we use on our website:</p>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Purpose</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">session_id</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-essential">Essential</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Maintains user session state across page requests</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Session</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">cookie_consent</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-essential">Essential</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Stores your cookie consent preferences</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 year</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">_ga</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-analytical">Analytical</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Google Analytics - Used to distinguish users</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 years</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">_gid</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-analytical">Analytical</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Google Analytics - Used to distinguish users</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">24 hours</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">_gat</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-analytical">Analytical</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Google Analytics - Used to throttle request rate</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 minute</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">user_preferences</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-functional">Functional</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Stores user interface preferences</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 year</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">_fbp</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><span class="cookie-type cookie-targeting">Targeting</span></td>
+                                            <td class="px-6 py-4 text-sm text-gray-500">Facebook Pixel - Used to deliver advertisements</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 months</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Managing Cookies -->
+                        <div id="managing-cookies" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">5. Managing Cookies</h2>
+                            <p class="text-gray-700 mb-4">You can set or amend your web browser controls to accept or refuse cookies. If you choose to reject cookies, you may still use our website though your access to some functionality and areas of our website may be restricted.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Browser Controls</h3>
+                            <p class="text-gray-700 mb-4">Most web browsers allow you to control cookies through their settings preferences. However, if you limit the ability of websites to set cookies, you may worsen your overall user experience, as it will no longer be personalized to you.</p>
+                            
+                            <p class="text-gray-700 mb-4">Learn how to manage cookies on popular browsers:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li><a href="https://support.google.com/chrome/answer/95647" class="text-primary hover:underline" target="_blank">Google Chrome</a></li>
+                                <li><a href="https://support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences" class="text-primary hover:underline" target="_blank">Mozilla Firefox</a></li>
+                                <li><a href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" class="text-primary hover:underline" target="_blank">Apple Safari</a></li>
+                                <li><a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" class="text-primary hover:underline" target="_blank">Microsoft Edge</a></li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Third-Party Cookies</h3>
+                            <p class="text-gray-700 mb-4">To manage third-party advertising cookies, you can visit these resources:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li><a href="https://www.aboutads.info/choices/" class="text-primary hover:underline" target="_blank">Digital Advertising Alliance</a></li>
+                                <li><a href="https://www.networkadvertising.org/choices/" class="text-primary hover:underline" target="_blank">Network Advertising Initiative</a></li>
+                                <li><a href="https://www.youronlinechoices.com/" class="text-primary hover:underline" target="_blank">European Interactive Digital Advertising Alliance</a></li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Do Not Track Signals</h3>
+                            <p class="text-gray-700">Some browsers have a "Do Not Track" feature that lets you tell websites that you do not want to have your online activities tracked. Our website does not currently respond to "Do Not Track" signals.</p>
+                        </div>
+                        
+                        <!-- Other Tracking Technologies -->
+                        <div id="other-tracking" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">6. Other Tracking Technologies</h2>
+                            <p class="text-gray-700 mb-4">In addition to cookies, we may use other similar technologies to track your activities on our website:</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Web Beacons</h3>
+                            <p class="text-gray-700 mb-4">Small graphic images (also known as "pixel tags" or "clear GIFs") that may be included on our website that typically work in conjunction with cookies to identify our users and user behavior.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Local Storage</h3>
+                            <p class="text-gray-700 mb-4">We may use HTML5 local storage to store information about your preferences and to personalize our website. Unlike cookies, local storage is not transmitted to the server with each HTTP request.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Session Storage</h3>
+                            <p class="text-gray-700">Similar to local storage but limited to a single session and deleted when the browser is closed. We use session storage to maintain your state during your visit to our website.</p>
+                        </div>
+                        
+                        <!-- Policy Updates -->
+                        <div id="updates" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">7. Policy Updates</h2>
+                            <p class="text-gray-700 mb-4">We may update this Cookies Policy from time to time to reflect changes in technology, legislation, or our data practices. We encourage you to check this page periodically for the latest information on our cookie practices.</p>
+                            
+                            <p class="text-gray-700">When we make significant changes to this policy, we will notify you by posting a prominent notice on our website or by sending you a direct notification. The "Last updated" date at the top of this policy indicates when it was last revised.</p>
+                        </div>
+                        
+                        <!-- Contact Information -->
+                        <div id="contact" class="scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">8. Contact Us</h2>
+                            
+                            <p class="text-gray-700 mb-4">If you have any questions about our use of cookies or other technologies, please contact us at:</p>
+                            
+                            <div class="bg-gray-50 rounded-lg p-6 mt-6">
+                                <p class="text-gray-700 mb-2"><strong>By email:</strong> <a href="mailto:privacy@cascadeheadmusic.com" class="text-primary hover:underline">privacy@cascadeheadmusic.com</a></p>
+                                <p class="text-gray-700 mb-2"><strong>By mail:</strong> Cascade Head Music, 135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</p>
+                                <p class="text-gray-700 mb-2"><strong>By phone:</strong> +1 (506) 857-5111</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                      
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                        <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Preferences Modal -->
+    <div id="cookie-preferences-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-heading font-bold">Cookie Preferences</h2>
+                <button onclick="closeCookiePreferences()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <p class="text-gray-600 mb-6">You can set your preferences for the different types of cookies we use. Essential cookies cannot be disabled as they are necessary for the website to function properly.</p>
+            
+            <div class="space-y-6">
+                <!-- Essential Cookies -->
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div>
+                        <h3 class="font-heading font-bold">Essential Cookies</h3>
+                        <p class="text-sm text-gray-600">Required for the website to function properly</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <!-- Analytical Cookies -->
+                <div class="flex items-center justify-between p-4 bg-white border rounded-lg">
+                    <div>
+                        <h3 class="font-heading font-bold">Analytical Cookies</h3>
+                        <p class="text-sm text-gray-600">Help us understand how visitors interact with our website</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modal-analytical-cookies" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <!-- Functional Cookies -->
+                <div class="flex items-center justify-between p-4 bg-white border rounded-lg">
+                    <div>
+                        <h3 class="font-heading font-bold">Functional Cookies</h3>
+                        <p class="text-sm text-gray-600">Enable enhanced functionality and personalization</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modal-functional-cookies" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <!-- Targeting Cookies -->
+                <div class="flex items-center justify-between p-4 bg-white border rounded-lg">
+                    <div>
+                        <h3 class="font-heading font-bold">Targeting Cookies</h3>
+                        <p class="text-sm text-gray-600">Used to deliver relevant advertisements</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="modal-targeting-cookies">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="flex justify-end space-x-4 mt-8">
+                <button onclick="closeCookiePreferences()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                    Cancel
+                </button>
+                <button onclick="saveModalPreferences()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary">
+                    Save Preferences
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Cookies navigation highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const cookiesSections = document.querySelectorAll('[id]');
+            const cookiesLinks = document.querySelectorAll('.cookies-nav a');
+            
+            // Load saved preferences
+            loadCookiePreferences();
+            
+            // Highlight active section in cookies nav
+            function highlightActiveSection() {
+                let currentSection = '';
+                
+                cookiesSections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                cookiesLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for cookies nav links
+            cookiesLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Back to top button functionality
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                // Highlight active section in cookies nav
+                highlightActiveSection();
+                
+                // Show/hide back to top button
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Cookie preferences functions
+        function openCookiePreferences() {
+            // Sync the modal toggles with the main page toggles
+            document.getElementById('modal-analytical-cookies').checked = document.getElementById('analytical-cookies').checked;
+            document.getElementById('modal-functional-cookies').checked = document.getElementById('functional-cookies').checked;
+            document.getElementById('modal-targeting-cookies').checked = document.getElementById('targeting-cookies').checked;
+            
+            document.getElementById('cookie-preferences-modal').classList.remove('hidden');
+        }
+        
+        function closeCookiePreferences() {
+            document.getElementById('cookie-preferences-modal').classList.add('hidden');
+        }
+        
+        function saveModalPreferences() {
+            // Save the preferences from the modal
+            document.getElementById('analytical-cookies').checked = document.getElementById('modal-analytical-cookies').checked;
+            document.getElementById('functional-cookies').checked = document.getElementById('modal-functional-cookies').checked;
+            document.getElementById('targeting-cookies').checked = document.getElementById('modal-targeting-cookies').checked;
+            
+            saveCookiePreferences();
+            closeCookiePreferences();
+        }
+        
+        function loadCookiePreferences() {
+            // Load preferences from localStorage
+            const preferences = JSON.parse(localStorage.getItem('cookiePreferences') || '{}');
+            
+            if (preferences.analytical !== undefined) {
+                document.getElementById('analytical-cookies').checked = preferences.analytical;
+            }
+            
+            if (preferences.functional !== undefined) {
+                document.getElementById('functional-cookies').checked = preferences.functional;
+            }
+            
+            if (preferences.targeting !== undefined) {
+                document.getElementById('targeting-cookies').checked = preferences.targeting;
+            }
+        }
+        
+        function saveCookiePreferences() {
+            // Save preferences to localStorage
+            const preferences = {
+                analytical: document.getElementById('analytical-cookies').checked,
+                functional: document.getElementById('functional-cookies').checked,
+                targeting: document.getElementById('targeting-cookies').checked
+            };
+            
+            localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+            
+            // Show confirmation message
+            alert('Your cookie preferences have been saved successfully!');
+        }
+    </script>
+</body>
+</html>

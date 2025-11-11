@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Cascade Head Music</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Cascade Head Music's Privacy Policy explains how we collect, use, and protect your personal information when you use our website and services.">
+    <meta name="keywords" content="privacy policy, data protection, personal information, data collection, privacy statement, GDPR, data security">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/privacy/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Policy navigation */
+        .policy-nav {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .policy-nav a {
+            display: block;
+            padding: 0.5rem 1rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .policy-nav a:hover, .policy-nav a.active {
+            border-left-color: #3B82F6;
+            background-color: #F1F5F9;
+            color: #3B82F6;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3B82F6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #2563EB;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 hover:text-primary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 hover:text-primary transition">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 hover:text-primary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 hover:text-primary transition">Contact</a>
+              
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 text-lg">About</a>
+                <a href="/blog/" class="font-medium text-gray-700 text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 text-lg">Contact</a>
+              
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Privacy <span class="gradient-text">Policy</span></h1>
+                <p class="text-xl text-gray-600">Last updated: August 15, 2025</p>
+                <p class="text-gray-600 mt-4">At Cascade Head Music, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our website and services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Content Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Policy Navigation -->
+                <div class="lg:w-1/4">
+                    <div class="policy-nav bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="font-heading font-bold text-lg mb-4">Policy Sections</h3>
+                        <a href="#information-collection" class="mb-2 active">Information We Collect</a>
+                        <a href="#information-use" class="mb-2">How We Use Your Information</a>
+                        <a href="#information-sharing" class="mb-2">Information Sharing</a>
+                        <a href="#cookies" class="mb-2">Cookies & Tracking</a>
+                        <a href="#data-security" class="mb-2">Data Security</a>
+                        <a href="#your-rights" class="mb-2">Your Rights</a>
+                        <a href="#children-privacy" class="mb-2">Children's Privacy</a>
+                        <a href="#policy-updates" class="mb-2">Policy Updates</a>
+                        <a href="#contact-us" class="mb-2">Contact Us</a>
+                    </div>
+                </div>
+                
+                <!-- Policy Content -->
+                <div class="lg:w-3/4">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <!-- Information Collection -->
+                        <div id="information-collection" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">1. Information We Collect</h2>
+                            <p class="text-gray-700 mb-4">We collect several types of information from and about users of our website, including:</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Personal Information</h3>
+                            <p class="text-gray-700 mb-4">This includes information that can be used to identify you, such as:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Full name and contact details (email address, phone number, mailing address)</li>
+                                <li>Student information (age, grade level, instrument preferences)</li>
+                                <li>Billing and payment information</li>
+                                <li>Account credentials for our learning portal</li>
+                                <li>Communication preferences</li>
+                            </ul>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Non-Personal Information</h3>
+                            <p class="text-gray-700 mb-4">We automatically collect certain technical information when you visit our website:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>IP address and browser type</li>
+                                <li>Device information and operating system</li>
+                                <li>Pages visited and time spent on our site</li>
+                                <li>Referring websites and search terms</li>
+                                <li>Cookie and tracking data (see our <a href="/cookies/" class="text-primary hover:underline">Cookies Policy</a>)</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Information Use -->
+                        <div id="information-use" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">2. How We Use Your Information</h2>
+                            <p class="text-gray-700 mb-4">We use the information we collect for various purposes, including:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Providing and maintaining our music education services</li>
+                                <li>Processing registrations, enrollments, and payments</li>
+                                <li>Communicating with you about lessons, schedules, and events</li>
+                                <li>Personalizing your learning experience and recommendations</li>
+                                <li>Improving our website, services, and customer support</li>
+                                <li>Sending promotional materials (with your consent)</li>
+                                <li>Complying with legal obligations and protecting our rights</li>
+                            </ul>
+                            
+                            <p class="text-gray-700 mb-4">We process your personal information based on the following legal grounds:</p>
+                            <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                                <li><strong>Performance of a contract:</strong> When we need to fulfill our obligations to you as a student or parent</li>
+                                <li><strong>Legitimate interests:</strong> When processing is necessary for our business operations</li>
+                                <li><strong>Consent:</strong> When you have given us explicit permission for specific processing</li>
+                                <li><strong>Legal obligation:</strong> When we need to comply with applicable laws</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Information Sharing -->
+                        <div id="information-sharing" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">3. Information Sharing and Disclosure</h2>
+                            <p class="text-gray-700 mb-4">We may share your personal information in the following circumstances:</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Service Providers</h3>
+                            <p class="text-gray-700 mb-4">We engage trusted third-party companies to perform functions on our behalf, such as:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Payment processing (Stripe, PayPal)</li>
+                                <li>Email marketing and communication platforms</li>
+                                <li>Website analytics and performance monitoring</li>
+                                <li>Customer relationship management systems</li>
+                            </ul>
+                            <p class="text-gray-700 mb-6">These service providers only have access to the information necessary to perform their functions and are contractually obligated to protect your data.</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Legal Requirements</h3>
+                            <p class="text-gray-700 mb-6">We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., court orders, subpoenas).</p>
+                            
+                            <h3 class="text-xl font-heading font-bold mt-6 mb-3">Business Transfers</h3>
+                            <p class="text-gray-700">In the event of a merger, acquisition, or sale of all or a portion of our assets, your information may be transferred as part of that transaction. We will notify you via email and/or prominent notice on our website of any change in ownership or uses of your personal information.</p>
+                        </div>
+                        
+                        <!-- Cookies -->
+                        <div id="cookies" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">4. Cookies and Tracking Technologies</h2>
+                            <p class="text-gray-700 mb-4">We use cookies and similar tracking technologies to track activity on our website and store certain information. For detailed information about the cookies we use and your choices regarding cookies, please see our <a href="/cookies/" class="text-primary hover:underline">Cookies Policy</a>.</p>
+                        </div>
+                        
+                        <!-- Data Security -->
+                        <div id="data-security" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">5. Data Security</h2>
+                            <p class="text-gray-700 mb-4">We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These measures include:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>SSL encryption for data transmission</li>
+                                <li>Secure servers with restricted access</li>
+                                <li>Regular security assessments and updates</li>
+                                <li>Employee training on data protection</li>
+                                <li>Regular backups and disaster recovery procedures</li>
+                            </ul>
+                            
+                            <p class="text-gray-700">While we strive to use commercially acceptable means to protect your personal information, no method of transmission over the Internet or electronic storage is 100% secure. We cannot guarantee absolute security but we commit to implementing and maintaining reasonable security measures.</p>
+                        </div>
+                        
+                        <!-- Your Rights -->
+                        <div id="your-rights" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">6. Your Data Protection Rights</h2>
+                            <p class="text-gray-700 mb-4">Depending on your location, you may have the following rights regarding your personal information:</p>
+                            
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li><strong>Access:</strong> The right to request copies of your personal data</li>
+                                <li><strong>Rectification:</strong> The right to request correction of inaccurate information</li>
+                                <li><strong>Erasure:</strong> The right to request deletion of your personal data</li>
+                                <li><strong>Restriction:</strong> The right to request limiting the processing of your data</li>
+                                <li><strong>Portability:</strong> The right to request transfer of your data to another organization</li>
+                                <li><strong>Objection:</strong> The right to object to processing of your personal data</li>
+                                <li><strong>Withdraw consent:</strong> The right to withdraw your consent at any time</li>
+                            </ul>
+                            
+                            <p class="text-gray-700 mb-4">To exercise any of these rights, please contact us using the details provided in the "Contact Us" section. We will respond to your request within 30 days.</p>
+                            
+                            <p class="text-gray-700">You also have the right to lodge a complaint with a supervisory authority if you believe our processing of your personal information violates applicable data protection laws.</p>
+                        </div>
+                        
+                        <!-- Children's Privacy -->
+                        <div id="children-privacy" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">7. Children's Privacy</h2>
+                            <p class="text-gray-700 mb-4">Our services are directed to students of all ages, including children under the age of 13. We comply with the Children's Online Privacy Protection Act (COPPA) and other applicable laws regarding children's privacy.</p>
+                            
+                            <p class="text-gray-700 mb-4">For children under 13, we:</p>
+                            <ul class="list-disc pl-6 text-gray-700 mb-6 space-y-2">
+                                <li>Require verifiable parental consent before collecting personal information</li>
+                                <li>Only collect information necessary for participation in our programs</li>
+                                <li>Allow parents to review, update, or delete their child's information</li>
+                                <li>Do not condition a child's participation on providing more information than necessary</li>
+                            </ul>
+                            
+                            <p class="text-gray-700">Parents or guardians who believe we may have collected personal information from a child under 13 without proper consent should contact us immediately so we can take appropriate action.</p>
+                        </div>
+                        
+                        <!-- Policy Updates -->
+                        <div id="policy-updates" class="mb-12 scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">8. Changes to This Privacy Policy</h2>
+                            <p class="text-gray-700 mb-4">We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.</p>
+                            
+                            <p class="text-gray-700 mb-4">We will also notify you via email and/or a prominent notice on our website prior to the change becoming effective if the changes are material.</p>
+                            
+                            <p class="text-gray-700">You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+                        </div>
+                        
+                        <!-- Contact Us -->
+                        <div id="contact-us" class="scroll-mt-24">
+                            <h2 class="text-2xl md:text-3xl font-heading font-bold mb-6">9. Contact Us</h2>
+                            <p class="text-gray-700 mb-4">If you have any questions or concerns about this Privacy Policy or our data practices, please contact us:</p>
+                            
+                            <div class="bg-gray-50 rounded-lg p-6 mt-6">
+                                <p class="text-gray-700 mb-2"><strong>By email:</strong> <a href="mailto:privacy@cascadeheadmusic.com" class="text-primary hover:underline">privacy@cascadeheadmusic.com</a></p>
+                                <p class="text-gray-700 mb-2"><strong>By mail:</strong> Cascade Head Music, 135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</p>
+                                <p class="text-gray-700 mb-2"><strong>By phone:</strong> +1 (506) 857-5111</p>
+                            </div>
+                            
+                            <p class="text-gray-700 mt-6">Our Data Protection Officer can be reached directly at <a href="mailto:dpo@cascadeheadmusic.com" class="text-primary hover:underline">dpo@cascadeheadmusic.com</a> for any privacy-specific concerns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                       
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                        <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Policy navigation highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const policySections = document.querySelectorAll('[id]');
+            const policyLinks = document.querySelectorAll('.policy-nav a');
+            
+            // Highlight active section in policy nav
+            function highlightActiveSection() {
+                let currentSection = '';
+                
+                policySections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                policyLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for policy nav links
+            policyLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Back to top button functionality
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                // Highlight active section in policy nav
+                highlightActiveSection();
+                
+                // Show/hide back to top button
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

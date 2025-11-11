@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annual Student Recital: Celebrating Musical Growth | Cascade Head Music</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="A recap of our wonderful year-end recital where students showcased their progress and celebrated their musical achievements at Cascade Head Music.">
+    <meta name="keywords" content="student recital, music recital, music performance, student achievements, music education, musical growth, performance event, music celebration">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cascadeheadmusic.org/blog/annual-student-recital/">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/image/logo.png" type="image/x-icon">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js and Particles.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Unique Hamburger Menu */
+        .hamburger {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #3B82F6;
+            border-radius: 3px;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Particle canvas */
+        #particles-js-blog {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradient 5s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Blog content styling */
+        .blog-content h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1.25rem;
+            color: #1F2937;
+        }
+        
+        .blog-content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+        
+        .blog-content p {
+            margin-bottom: 1.25rem;
+            line-height: 1.7;
+            color: #4B5563;
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+        
+        .blog-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.7;
+        }
+        
+        .blog-content blockquote {
+            border-left: 4px solid #10B981;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: #6B7280;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #2563EB, #7C3AED);
+        }
+        
+        /* Reading progress bar */
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+            z-index: 100;
+        }
+        
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, #10B981, #3B82F6);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+        
+        /* Student spotlight */
+        .student-spotlight {
+            background-color: #F0FDF4;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #10B981;
+        }
+        
+        /* Photo gallery grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .gallery-item {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Performance list */
+        .performance-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .performance-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .performance-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .instrument-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 0.75rem;
+            color: #8B5CF6;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark">
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="/" class="flex items-center">
+                <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/" class="font-medium text-gray-700 hover:text-primary transition">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 hover:text-primary transition">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 hover:text-primary transition">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 hover:text-primary transition">About</a>
+                <a href="/blog/" class="font-medium text-primary hover:text-secondary transition">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 hover:text-primary transition">Contact</a>
+              
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden hamburger">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-40 p-6">
+            <div class="mt-16 flex flex-col space-y-6">
+                <a href="/" class="font-medium text-gray-700 text-lg">Home</a>
+                <a href="/learning/" class="font-medium text-gray-700 text-lg">Learning</a>
+                <a href="/teachers/" class="font-medium text-gray-700 text-lg">Teachers</a>
+                <a href="/about/" class="font-medium text-gray-700 text-lg">About</a>
+                <a href="/blog/" class="font-medium text-primary text-lg">Blog</a>
+                <a href="/contact/" class="font-medium text-gray-700 text-lg">Contact</a>
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Header Section -->
+    <section class="relative pt-32 pb-20 flex items-center justify-center overflow-hidden">
+        <div id="particles-js-blog"></div>
+        <div class="container mx-auto px-4 z-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-wrap mb-6">
+                    <span class="category-tag category-events" style="background: rgba(16, 185, 129, 0.1); color: #10B981; display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; margin-right: 0.5rem;">Events</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Annual Student Recital: Celebrating Musical Growth</h1>
+                
+                <p class="text-xl text-gray-700 mb-8">A recap of our wonderful year-end recital where students showcased their progress and celebrated their musical achievements.</p>
+                
+                <div class="flex items-center">
+                    <div class="flex items-center">
+                        
+                        <div>
+                            <p class="font-medium">Sarah Johnson</p>
+                            <p class="text-sm text-gray-500">Violin Instructor · August 15, 2025 · 7 min read</p>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Content Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto blog-content">
+                <img src="/image/blogs/student-recital.jpg" alt="Annual Student Recital" class="w-full h-96 object-cover rounded-2xl mb-10">
+                
+                <p>The air was electric with anticipation as families, friends, and music lovers gathered in our beautifully decorated performance hall for Cascade Head Music's Annual Student Recital. This year's event, held on June 15th, was particularly special as it marked our return to full-capacity live performances after two years of hybrid events.</p>
+                
+                <p>As the violin instructor and coordinator of this year's recital, I had the privilege of witnessing the incredible growth and dedication of our students from preparation to performance. The evening was not just a display of musical talent but a celebration of perseverance, courage, and the transformative power of music education.</p>
+                
+                <div class="highlight-box">
+                    <h3 class="text-white text-2xl font-bold mb-4">Recital Highlights</h3>
+                    <p class="text-white">42 performers · 18 different instruments · 3 hours of beautiful music · Countless smiles and proud moments</p>
+                </div>
+                
+                <h2>A Diverse Program of Musical Excellence</h2>
+                
+                <p>This year's recital featured an impressive diversity of musical styles, instruments, and experience levels. From young beginners playing their first public performance to advanced students showcasing virtuosic repertoire, the program demonstrated the breadth of musical education at Cascade Head Music.</p>
+                
+                <h3>Notable Performances</h3>
+                
+                <ul class="performance-list">
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-music instrument-icon"></i>
+                            <span>Olivia Chen - "O Mio Babbino Caro" (Puccini)</span>
+                        </div>
+                        <span class="text-sm text-gray-500">Voice</span>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-guitar instrument-icon"></i>
+                            <span>Michael Torres Jr. - "Asturias" (Albéniz)</span>
+                        </div>
+                        <span class="text-sm text-gray-500">Guitar</span>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-drum instrument-icon"></i>
+                            <span>Jason Miller - "Funky Drummer" solo</span>
+                        </div>
+                        <span class="text-sm text-gray-500">Drums</span>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-piano instrument-icon"></i>
+                            <span>Sophia Martinez - Sonata in C Major (Mozart)</span>
+                        </div>
+                        <span class="text-sm text-gray-500">Piano</span>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-violin instrument-icon"></i>
+                            <span>Emma Wilson - Méditation from Thaïs (Massenet)</span>
+                        </div>
+                        <span class="text-sm text-gray-500">Violin</span>
+                    </li>
+                </ul>
+                
+                <blockquote>
+                    "I was nervous at first, but when I started playing, I forgot about everyone and just felt the music. It was amazing!" - Liam Johnson, age 9, first recital performance
+                </blockquote>
+                
+                <h2>Special Moments and Highlights</h2>
+                
+                <p>Several moments stood out as particularly memorable during the evening:</p>
+                
+                <h3>The Junior Ensemble Debut</h3>
+                
+                <p>For the first time, we featured a junior string ensemble comprising students aged 8-12 who have been studying for less than two years. Their performance of "Ode to Joy" was a testament to the power of collaborative music-making, with each student supporting the others through the challenges of ensemble playing.</p>
+                
+                <h3>Original Composition Premiere</h3>
+                
+                <p>Advanced composition student Alex Chen premiered their original work "Aurora's Dance," performed by a quartet of fellow students. The piece showcased Alex's growing compositional voice and received a standing ovation from the audience.</p>
+                
+                <h3>Teacher-Student Duets</h3>
+                
+                <p>Several teachers joined their students for special duet performances, demonstrating the collaborative spirit of our music community. These performances highlighted the special bonds that form between teachers and students through their shared musical journey.</p>
+                
+                <h2>Behind the Scenes: Preparation and Growth</h2>
+                
+                <p>The recital was the culmination of months of dedicated preparation. Students began selecting their pieces in January, with many going through the process of choosing music that challenged them while showcasing their strengths.</p>
+                
+                <div class="student-spotlight">
+                    <h4 class="font-bold mb-2">Student Spotlight: James Wilson</h4>
+                    <p>James, who performed Chopin's Nocturne in E-flat Major, shared his journey: "I started working on this piece six months ago. There were times I thought I'd never get the left-hand patterns smooth enough. My teacher encouraged me to break it down measure by measure. Performing it tonight felt like crossing a finish line I've been working toward for half a year."</p>
+                </div>
+                
+                <p>The preparation process involved more than just learning notes. Students worked on:</p>
+                
+                <ul>
+                    <li>Performance etiquette and stage presence</li>
+                    <li>Managing performance anxiety</li>
+                    <li>Musical interpretation and expression</li>
+                    <li>Collaborative skills for ensemble pieces</li>
+                    <li>Recovery strategies for inevitable mistakes</li>
+                </ul>
+                
+                <h2>The Role of Community Support</h2>
+                
+                <p>One of the most beautiful aspects of our annual recital is the community that forms around it. Parents, siblings, friends, and even former students come together to create a supportive audience that celebrates every performer's effort, regardless of skill level.</p>
+                
+                <p>This year, we implemented a "buddy system" where more experienced students mentored those preparing for their first recital. The bonds formed through this system were evident in the backstage encouragement and post-performance congratulations.</p>
+                
+               
+                
+                <h2>Beyond the Performance: Life Skills Gained</h2>
+                
+                <p>While the recital is primarily a musical event, the skills students develop through the process extend far beyond the performance hall:</p>
+                
+                <div class="strategy-box">
+                    <h4 class="font-bold mb-2">Transferable Skills Developed</h4>
+                    <ul>
+                        <li><strong>Goal Setting</strong>: Working toward a specific performance deadline</li>
+                        <li><strong>Time Management</strong>: Balancing practice with other responsibilities</li>
+                        <li><strong>Resilience</strong>: Overcoming setbacks and challenges in learning difficult passages</li>
+                        <li><strong>Public Speaking</strong>: Introducing themselves and their pieces with confidence</li>
+                        <li><strong>Emotional Intelligence</strong>: Expressing emotion through music and understanding the emotional content of pieces</li>
+                    </ul>
+                </div>
+                
+                <h2>Looking Ahead: Next Year's Recital</h2>
+                
+                <p>Based on the success of this year's event, we're already planning for next year's recital. Several students have expressed interest in forming additional ensembles, and we're considering adding a composition showcase category to highlight more original student works.</p>
+                
+                <p>We're also exploring opportunities for community outreach performances, where our students can share their music with local nursing homes, community centers, and hospitals, extending the joy of music beyond our performance hall.</p>
+                
+                <div class="highlight-box">
+                    <h3 class="text-white text-2xl font-bold mb-4">Save the Date</h3>
+                    <p class="text-white">Next year's Annual Student Recital will be held on June 14, 2026. Mark your calendars and start thinking about which piece you'd like to perform!</p>
+                </div>
+                
+                <h2>Acknowledgments</h2>
+                
+                <p>This recital would not have been possible without the dedication of many individuals:</p>
+                
+                <ul>
+                    <li>Our incredible students, whose hard work and courage inspired everyone present</li>
+                    <li>The supportive families who encourage daily practice and provide transportation to lessons</li>
+                    <li>Our devoted teachers who go above and beyond to prepare students for performance</li>
+                    <li>The volunteer stage crew and event organizers who ensured everything ran smoothly</li>
+                    <li>Local businesses who sponsored our reception and programs</li>
+                </ul>
+                
+                <p>The Annual Student Recital remains one of the highlights of our year at Cascade Head Music. It's a powerful reminder of why we do what we do—not just to teach music, but to foster growth, build confidence, and create community through the shared experience of making music.</p>
+                
+                <p>To all who participated, attended, or supported this event in any way—thank you. You've contributed to memories that will last a lifetime and to musical journeys that will continue to unfold in beautiful ways.</p>
+                
+                <p>Did you attend our recital? Share your favorite moments in the comments below!</p>
+                
+                <div class="border-t border-gray-200 mt-12 pt-8 flex justify-between items-center">
+                    <div class="flex space-x-4">
+                        <button class="flex items-center text-gray-600 hover:text-primary">
+                            <i class="far fa-heart mr-2"></i>
+                            <span>Like</span>
+                        </button>
+                        <button class="flex items-center text-gray-600 hover:text-primary">
+                            <i class="far fa-comment mr-2"></i>
+                            <span>Comment</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <button class="text-gray-600 hover:text-primary">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                        <button class="text-gray-600 hover:text-primary">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-10 text-center text-white">
+                <h2 class="text-2xl md:text-3xl font-heading font-bold mb-4">Never Miss Our <span class="text-accent">Events</span></h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Subscribe to our newsletter and get updates about upcoming recitals, performances, and special events.</p>
+                
+                <form class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Your email address" class="flex-1 px-6 py-4 rounded-full text-dark focus:outline-none focus:ring-2 focus:ring-white">
+                    <button type="submit" class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-medium transition">Subscribe</button>
+                </form>
+                
+                <p class="text-sm opacity-80 mt-4">We respect your privacy and will never share your information.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Column 1 -->
+                <div>
+                    <a href="/" class="flex items-center mb-6">
+                        <img src="/image/logo.png" alt="Cascade Head Music" class="h-16">
+                    </a>
+                    <p class="text-gray-400 mb-6">Elevating musical journeys through world-class education and globally recognized certification.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="https://www.instagram.com/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="https://www.linkedin.com/school/theroyalconservatory/" class="text-gray-400 hover:text-primary"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://x.com/the_rcm" class="text-gray-400 hover:text-primary"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="https://www.youtube.com/user/RCmusic" class="text-gray-400 hover:text-primary"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/" class="text-gray-400 hover:text-primary transition">Home</a></li>
+                        <li><a href="/learning/" class="text-gray-400 hover:text-primary transition">Learning Programs</a></li>
+                        <li><a href="/teachers/" class="text-gray-400 hover:text-primary transition">Our Teachers</a></li>
+                      
+                    </ul>
+                </div>
+                
+                <!-- Column 3 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="/blog/" class="text-gray-400 hover:text-primary transition">Blog</a></li>
+                         <li><a href="/about/" class="text-gray-400 hover:text-primary transition">About Us</a></li>
+                        <li><a href="/contact/" class="text-gray-400 hover:text-primary transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4 -->
+                <div>
+                    <h3 class="font-heading font-bold text-lg mb-6">Contact Info</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">135 Macbeath Ave, Moncton, NB E1C 6Z8, Canada</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-gray-400">+1 506 857 5111</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">info@cascadeheadmusic.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm">© 2025 Cascade Head Music. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy/" class="text-gray-500 hover:text-primary text-sm">Privacy Policy</a>
+                    <a href="/terms/" class="text-gray-500 hover:text-primary text-sm">Terms of Service</a>
+                    <a href="/cookies/" class="text-gray-500 hover:text-primary text-sm">Cookies Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookies Popup -->
+    <div id="cookies-popup" class="fixed bottom-4 right-4 left-4 md:left-auto bg-dark text-white p-6 rounded-xl shadow-xl z-50 max-w-md hidden">
+        <div class="flex items-start">
+            <div class="mr-4 text-primary text-2xl">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <div>
+                <h3 class="font-heading font-bold mb-2">We use cookies</h3>
+                <p class="text-gray-400 text-sm mb-4">We use cookies to ensure you get the best experience on our website. By clicking "Accept", you consent to our use of cookies.</p>
+                <div class="flex space-x-3">
+                    <button id="accept-cookies" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-full text-sm transition">Accept</button>
+                    <a href="/cookies/" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-full text-sm transition">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking links
+        const mobileLinks = document.querySelectorAll('.mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Particles.js initialization for blog page
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js-blog', {
+                    particles: {
+                        number: { value: 70, density: { enable: true, value_area: 800 } },
+                        color: { value: "#10B981" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.3, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#10B981",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1.5,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "grab" },
+                            onclick: { enable: true, mode: "push" },
+                            resize: true
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Cookies popup
+            const cookiesPopup = document.getElementById('cookies-popup');
+            const acceptCookies = document.getElementById('accept-cookies');
+            
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    cookiesPopup.style.display = 'block';
+                }, 2000);
+            }
+            
+            acceptCookies.addEventListener('click', () => {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookiesPopup.style.display = 'none';
+            });
+            
+            // Reading progress bar
+            const readingProgress = document.getElementById('reading-progress');
+            
+            window.addEventListener('scroll', () => {
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight - windowHeight;
+                const scrolled = window.scrollY;
+                
+                const progress = (scrolled / documentHeight) * 100;
+                readingProgress.style.width = `${progress}%`;
+            });
+        });
+    </script>
+</body>
+</html>
